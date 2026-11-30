@@ -1,0 +1,37 @@
+{
+  "name": "liquidity-vault",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node scripts/build-anchor.mjs",
+    "test": "anchor test --provider.cluster devnet --skip-local-validator --skip-deploy",
+    "test:devnet": "ts-mocha -p ./tsconfig.json -t 1000000 tests/vault.ts tests/raydium.ts",
+    "deploy": "anchor deploy --provider.cluster devnet",
+    "create-pool": "ts-node scripts/create-clmm-pool.ts",
+    "test-vault": "ts-mocha -p ./tsconfig.json -t 1000000 tests/vault.ts",
+    "test-raydium": "ts-mocha -p ./tsconfig.json -t 1000000 tests/raydium.ts",
+    "test-goal-fund": "node ./node_modules/mocha/bin/mocha.js -t 1000000 tests/goal_fund.cjs",
+    "web": "node node_modules/vite/bin/vite.js --config vite.config.js",
+    "web:build": "npm run build && node node_modules/vite/bin/vite.js build --config vite.config.js"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "bn.js": "^5.2.3"
+  },
+  "devDependencies": {
+    "@raydium-io/raydium-sdk-v2": "0.2.41-alpha",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.95.4",
+    "@types/chai": "^4.3.12",
+    "@types/mocha": "^10.0.7",
+    "chai": "^4.3.10",
+    "decimal.js": "^10.6.0",
+    "mocha": "^10.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ts-mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "vite": "^6.0.0",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  }
+}
